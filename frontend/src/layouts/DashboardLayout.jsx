@@ -20,7 +20,8 @@ import {
   BarChart3,
   Crown,
   FileText,
-  Target
+  Target,
+  Award
 } from "lucide-react";
 
 export default function DashboardLayout() {
@@ -69,6 +70,7 @@ export default function DashboardLayout() {
       { path: "/playground", icon: Terminal, label: "Playground" },
       { path: "/daily-challenge", icon: Calendar, label: "Daily Challenge" },
       { path: "/leaderboard", icon: Trophy, label: "Leaderboard" },
+      { path: "/badges", icon: Award, label: "Badges" },
       { path: "/progress", icon: TrendingUp, label: "My Progress" },
       { path: "/discussion", icon: MessageSquare, label: "Discussion" },
       { path: "/submissions", icon: FileText, label: "Submissions" },

@@ -1,6 +1,7 @@
 import User from "../../auth/models/UserModels.js";
 import Problem from "../../problems/models/ProblemModel.js";
 import Submission from "../../submissions/models/submissionModel.js";
+import { BadgeService } from "../../badges/services/BadgeService.js";
 
 function updateStreak(user) {
   const now = new Date();
@@ -80,6 +81,35 @@ export async function updateUserStatistics(userId, problemId, isAccepted, submis
   user.lastActiveDate = new Date();
 
   await user.save();
+
+  // Check and award badges after user stats are updated
+  try {
+    const userStats = {
+      solvedCount: user.solvedProblemsCount,
+      easyCount: user.easyProblemsSolved,
+      mediumCount: user.mediumProblemsSolved,
+      hardCount: user.hardProblemsSolved,
+      rankPoints: user.rankPoints,
+      streak: user.currentStreak,
+      accuracy: user.totalSubmissionsCount > 0 
+        ? (user.acceptedSubmissionsCount / user.totalSubmissionsCount) * 100 
+        : 0,
+      totalSubmissions: user.totalSubmissionsCount,
+      acceptedSubmissions: user.acceptedSubmissionsCount
+    };
+    console.log(`📊 User Stats Updated (${user.email}):`, {
+      solvedCount: userStats.solvedCount,
+      easyCount: userStats.easyCount,
+      mediumCount: userStats.mediumCount,
+      hardCount: userStats.hardCount,
+      rankPoints: userStats.rankPoints,
+      accuracy: userStats.accuracy.toFixed(2) + '%'
+    });
+    await BadgeService.checkAndAwardBadges(userId, userStats);
+  } catch (error) {
+    console.error('Error checking badges:', error);
+    // Don't throw - badge checking shouldn't block submission
+  }
 }
 
 export async function updateProblemStatistics(problemId, isAccepted) {

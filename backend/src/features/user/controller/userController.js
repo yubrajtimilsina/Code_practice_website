@@ -1,4 +1,4 @@
-import User from "../../auth/models/UserModels.js";
+  import User from "../../auth/models/UserModels.js";
 import bcrypt from "bcryptjs";
 
 export const getProfile = async (req, res) => {

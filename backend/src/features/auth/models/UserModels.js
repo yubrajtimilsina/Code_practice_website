@@ -102,6 +102,31 @@ const userSchema = new mongoose.Schema({
     default: Date.now,
   },
 
+  // Badges & Achievements
+  badges: [{
+    badgeId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Badge',
+      required: true
+    },
+    earnedAt: {
+      type: Date,
+      default: Date.now
+    },
+    progress: {
+      type: Number,
+      default: 0
+    }
+  }],
+  totalBadgesEarned: {
+    type: Number,
+    default: 0
+  },
+  badgePoints: {
+    type: Number,
+    default: 0
+  },
+
   createdAt: {
     type: Date,
     default: Date.now,

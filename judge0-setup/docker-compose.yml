@@ -154,6 +154,23 @@ services:
       timeout: 5s
       retries: 5
 
+  # MongoDB Database for Code Practice Backend
+  mongo:
+    image: mongo:7
+    container_name: codepractice-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: codepractice
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   # Judge0 Workers - FIXED
   judge0-worker:
     image: judge0/judge0:1.13.0
@@ -193,4 +210,6 @@ volumes:
   judge0-postgres-data:
     driver: local
   judge0-redis-data:
+    driver: local
+  mongo-data:
     driver: local
