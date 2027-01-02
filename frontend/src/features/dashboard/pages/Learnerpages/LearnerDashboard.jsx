@@ -154,7 +154,7 @@ export default function LearnerDashboard() {
           >
             <div className="flex items-center gap-3 mb-3">
               <Calendar className="w-6 h-6 text-purple-600" />
-              <h3 className="text-lg font-semibold text-slate-900">Daily Challenges</h3>
+              <h3 className="text-lg font-semibold text-slate-900">Daily Challenge</h3>
             </div>
             <div className="space-y-2">
               <div className="flex justify-between">
@@ -193,7 +193,7 @@ export default function LearnerDashboard() {
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className={TEXT_SUB}>Beginner Level</span>
+                  <span className={TEXT_SUB}>Beginners Level</span>
                   <span className="text-slate-700 font-semibold">
                     {learningPath.beginner.completed}/{learningPath.beginner.total}
                   </span>

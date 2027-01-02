@@ -253,7 +253,7 @@ export default function AdminDashboard() {
                     <th className="pb-4 text-slate-600 text-left font-semibold">Difficulty</th>
                     <th className="pb-4 text-slate-600 text-left font-semibold">Submissions</th>
                     <th className="pb-4 text-slate-600 text-left font-semibold">Accepted</th>
-                    <th className="pb-4 text-slate-600 text-left font-semibold">Rate</th>
+                    <th className="pb-4 text-slate-600 text-left font-semibold">Rates</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -302,11 +302,11 @@ export default function AdminDashboard() {
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
-                  Your stats <strong>will NOT be counted</strong> in rankings
+                  Your stats <strong>Will NOT be counted</strong> in rankings
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
-                  You <strong>will NOT appear</strong> on the leaderboard
+                  You <strong>Will NOT appear</strong> on the leaderboard
                 </li>
               </ul>
             </div>
